@@ -10,6 +10,8 @@
 
 Original pixel-art visual effects, drawn live in code at 160 × 100 art pixels, plus **the Crucible**: a system for combining, building, evolving and discovering effects that don't exist yet.
 
+🌐 **Open it in your browser:** https://toltecs101.github.io/voidfx/
+
 ⚠️ *The preview below contains flashing lights.*
 
 ![The Crucible in motion](docs/preview.gif)
