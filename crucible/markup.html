@@ -1,0 +1,153 @@
+  <nav class="modes" aria-label="Sections">
+    <button type="button" data-mode="lab" aria-pressed="true">Effect Lab <small>29 built-in effects</small></button>
+    <button type="button" data-mode="crucible" aria-pressed="false">Crucible <small>combine, create, discover</small></button>
+  </nav>
+  <section id="crucible-view" hidden aria-label="Crucible">
+    <div class="cr-intro">
+      <h2>The <span>Crucible</span></h2>
+      <p class="lede">Fuse effects into ones that never existed, build your own from layers of particles, shapes, strands and atmosphere, or grow one from a seed. Anything you make can be mutated, evolved, saved and shared.</p>
+    </div>
+    <div class="cr-grid">
+      <div class="cr-stage">
+        <div class="cr-head">
+          <input id="cr-name" class="cr-name" aria-label="Creation name" maxlength="48" spellcheck="false">
+          <span class="rar" id="cr-rar"></span>
+        </div>
+        <p class="cr-meta" id="cr-meta"></p>
+        <canvas id="cr-canvas" aria-label="Live preview of the current creation"></canvas>
+        <div class="row">
+          <button type="button" class="primary" id="cr-replay">Replay</button>
+          <button type="button" id="cr-pause" aria-pressed="false">Pause</button>
+          <button type="button" id="cr-stop">Stop loop</button>
+          <select id="cr-bg" aria-label="Backdrop"><option value="dusk">Dusk</option><option value="cave">Cave</option><option value="meadow">Meadow</option><option value="void">Void, no floor</option></select>
+          <select id="cr-speed" aria-label="Preview speed"><option value="0.25">Speed ¼×</option><option value="0.5">Speed ½×</option><option value="1" selected>Speed 1×</option><option value="2">Speed 2×</option></select>
+        </div>
+        <div class="chips" id="cr-traits"></div>
+        <div class="row actions">
+          <button type="button" class="primary" id="cr-save">Save</button>
+          <button type="button" id="cr-dup">Duplicate</button>
+          <button type="button" id="cr-mut">Mutate</button>
+          <button type="button" id="cr-wild">Wild mutation</button>
+          <button type="button" id="cr-evolve">Evolve</button>
+          <button type="button" id="cr-share">Share and export</button>
+        </div>
+        <p class="status" id="cr-status" role="status"></p>
+        <div class="report" id="cr-report" hidden aria-live="polite"></div>
+      </div>
+
+      <div class="cr-tools">
+        <div class="cr-tabs" role="tablist" aria-label="Crucible tools">
+          <button type="button" role="tab" data-tab="combine" aria-selected="true" aria-controls="pane-combine">Combine</button>
+          <button type="button" role="tab" data-tab="create" aria-selected="false" aria-controls="pane-create" tabindex="-1">Create</button>
+          <button type="button" role="tab" data-tab="seeds" aria-selected="false" aria-controls="pane-seeds" tabindex="-1">Seeds</button>
+          <button type="button" role="tab" data-tab="codex" aria-selected="false" aria-controls="pane-codex" tabindex="-1">Codex</button>
+          <button type="button" role="tab" data-tab="library" aria-selected="false" aria-controls="pane-library" tabindex="-1">Library</button>
+        </div>
+
+        <div class="pane" id="pane-combine" role="tabpanel">
+          <div class="slots">
+            <div class="slot"><canvas aria-hidden="true"></canvas><div class="slot-txt"><b class="slot-name"></b><small class="slot-kind"></small></div><div class="row tight"><button type="button" class="pick">Choose</button><button type="button" class="clear ic" aria-label="Remove ingredient">✕</button></div></div>
+            <div class="plus" aria-hidden="true">+</div>
+            <div class="slot"><canvas aria-hidden="true"></canvas><div class="slot-txt"><b class="slot-name"></b><small class="slot-kind"></small></div><div class="row tight"><button type="button" class="pick">Choose</button><button type="button" class="clear ic" aria-label="Remove ingredient">✕</button></div></div>
+            <div class="plus" aria-hidden="true">+</div>
+            <div class="slot opt"><canvas aria-hidden="true"></canvas><div class="slot-txt"><b class="slot-name"></b><small class="slot-kind"></small></div><div class="row tight"><button type="button" class="pick">Choose</button><button type="button" class="clear ic" aria-label="Remove ingredient">✕</button></div></div>
+          </div>
+          <div class="picker" id="picker" hidden>
+            <div class="row"><b>Choose the <span id="pick-slot">first</span> ingredient</b><button type="button" id="pick-close" style="margin-left:auto">Done</button></div>
+            <div class="row pick-tabs" role="group" aria-label="Where from">
+              <button type="button" data-pt="builtin" aria-pressed="true">Built-in</button>
+              <button type="button" data-pt="library" aria-pressed="false">Library</button>
+              <button type="button" data-pt="current" aria-pressed="false">On the stage</button>
+              <button type="button" data-pt="seed" aria-pressed="false">From a seed</button>
+            </div>
+            <input id="pick-q" class="txt" placeholder="Search" aria-label="Search ingredients">
+            <div class="pick-list" id="pick-list"></div>
+          </div>
+          <div class="row">
+            <button type="button" class="primary big" id="fuse">Fuse</button>
+            <button type="button" id="fuse-var">Another variation</button>
+            <span class="note" id="fuse-var-o"></span>
+          </div>
+          <p class="note" id="fuse-hint"></p>
+          <div class="row"><button type="button" id="fuse-swap">Use the stage creation as the first ingredient</button></div>
+          <p class="note">A fusion isn't two effects playing at once. The Crucible reads each ingredient's elements, palette, shapes, particles and motion, crosses them, and lets them react: hot meets cold and steam rises, opposite gravities suspend, symmetries resonate. Some pairs hide recipes you can only find by trying. Fusing creations you've already fused breeds later generations.</p>
+        </div>
+
+        <div class="pane" id="pane-create" role="tabpanel" hidden>
+          <div class="row">
+            <label class="note" for="ed-arch">Inspired by</label>
+            <select id="ed-arch"></select>
+            <button type="button" id="ed-surprise">Add a surprise layer</button>
+            <button type="button" id="ed-blank">Start from blank</button>
+          </div>
+          <details class="sec" open><summary>Creation</summary><div id="ed-genome"></div></details>
+          <details class="sec"><summary>Palette</summary><div id="ed-pal"></div></details>
+          <details class="sec"><summary>Screen effects</summary><div id="ed-post"></div></details>
+          <details class="sec"><summary>Rare traits</summary><div id="ed-traits"></div></details>
+          <div class="row" style="justify-content:space-between;align-items:center"><h3 class="sub">Layers</h3>
+            <select id="ed-add" aria-label="Add a layer">
+              <option value="">Add a layer…</option>
+              <option value="emitter">Particles</option>
+              <option value="form">Shape</option>
+              <option value="strands">Strands</option>
+              <option value="aura">Atmosphere</option>
+            </select>
+          </div>
+          <div id="ed-layers"></div>
+          <div id="ed-inspector" class="inspector"></div>
+          <p class="note">Every slider changes the preview as you drag. Top layers draw first; layers set to "behind" go under the character.</p>
+        </div>
+
+        <div class="pane" id="pane-seeds" role="tabpanel" hidden>
+          <form id="seed-form" class="row">
+            <input id="seed-in" class="txt grow" placeholder="Type any word, name or code" maxlength="40" aria-label="Seed" autocomplete="off" spellcheck="false">
+            <button type="submit" class="primary">Grow it</button>
+          </form>
+          <div class="row"><button type="button" id="seed-roll">Roll one</button><button type="button" id="seed-roll6">Roll six more</button></div>
+          <div class="chips" id="seed-hist" aria-label="Recent seeds"></div>
+          <div class="seed-grid" id="seed-grid"></div>
+          <p class="note">A seed grows the same creation on any device, so you can share one just by its code or word. Each seed picks a visual identity (organic, cosmic, crystalline, chaotic, fluid, geometric, alien and more), its own palette, layers and motion, and sometimes rare traits.</p>
+          <details class="sec"><summary>Rarity odds per seed</summary><table class="odds"><tbody id="seed-odds"></tbody></table></details>
+        </div>
+
+        <div class="pane" id="pane-codex" role="tabpanel" hidden>
+          <p class="note" id="cx-stats"></p>
+          <h3 class="sub">Discoveries</h3>
+          <div class="cx-grid" id="cx-recipes"></div>
+          <h3 class="sub">Rare traits</h3>
+          <div class="cx-grid" id="cx-anoms"></div>
+        </div>
+
+        <div class="pane" id="pane-library" role="tabpanel" hidden>
+          <div class="row">
+            <input id="lib-q" class="txt grow" placeholder="Search names and elements" aria-label="Search the library">
+            <select id="lib-folder" aria-label="Folder"></select>
+            <select id="lib-sort" aria-label="Sort"><option value="new">Newest</option><option value="rarity">Rarest</option><option value="name">Name</option></select>
+          </div>
+          <p class="note" id="lib-count"></p>
+          <datalist id="lib-folders"></datalist>
+          <div class="lib-grid" id="lib-grid"></div>
+          <details class="sec"><summary>Import</summary>
+            <textarea id="imp-text" class="txt" rows="3" placeholder="Paste a share code (VFX1.…), a seed, or exported JSON" aria-label="Import"></textarea>
+            <div class="row"><button type="button" class="primary" id="imp-go">Import</button><label class="filebtn">Open a .json file<input type="file" id="imp-file" accept=".json,application/json"></label></div>
+            <p class="err" id="imp-err" role="status"></p>
+          </details>
+          <div class="row"><button type="button" id="lib-export">Export the whole library</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-h">
+    <div class="modal-card">
+      <h3 id="share-h">Share <span id="share-name"></span></h3>
+      <div id="share-seed-row" class="row"><span class="note">Seed</span><code id="share-seed"></code><button type="button" id="share-seed-copy">Copy seed</button></div>
+      <p class="note" id="share-edited" hidden>You've changed this since it grew from its seed, so share the code below to send your version.</p>
+      <label class="note" for="share-code">Share code. Paste it into Import on any device to rebuild this exactly.</label>
+      <textarea id="share-code" class="txt" rows="4" readonly></textarea>
+      <div class="row"><button type="button" class="primary" id="share-copy">Copy code</button><button type="button" id="share-json">Copy JSON</button><button type="button" id="share-dl">Download .json</button><button type="button" id="share-close" style="margin-left:auto">Close</button></div>
+      <details class="sec"><summary>Creation data</summary><pre id="share-json-text"></pre></details>
+    </div>
+  </div>
+  <canvas id="cr-pip" class="pip" hidden title="Back to the preview"></canvas>
+  <div id="cr-toast" class="toast" role="status" aria-live="polite"></div>
