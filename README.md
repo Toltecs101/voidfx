@@ -61,8 +61,9 @@ This edits the Lab bundle in four places. It exposes the effect registry and too
 
 ```sh
 pip install playwright numpy scipy && playwright install chromium
-python3 trailer/drive.py render   # films each scene to trailer/out/
-python3 trailer/music.py          # writes trailer/out/score.wav
+python3 trailer/drive.py render 0 1500   # films all 1,500 frames to trailer/out/part-0000.mp4
+python3 trailer/music.py                 # writes trailer/out/score.wav
+ffmpeg -i trailer/out/part-0000.mp4 -i trailer/out/score.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest trailer.mp4
 ```
 
-Then join the scene files with ffmpeg's concat demuxer and add the score.
+Every creation in the trailer comes from the Crucible itself: seeds, fusions and evolutions, filmed frame by frame. `drive.py stills '[600, 960]'` renders single frames for checking shots.
