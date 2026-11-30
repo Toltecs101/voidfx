@@ -1,0 +1,24 @@
+<div id="ps-warning" role="alertdialog" aria-modal="true" aria-labelledby="ps-title" aria-describedby="ps-text">
+  <div class="ps-card">
+    <p class="ps-icon" aria-hidden="true">⚠</p>
+    <h1 id="ps-title">Photosensitivity warning</h1>
+    <div id="ps-text">
+      <p>Some effects in voidfx contain <b>flashing lights, rapid colour changes and fast-moving patterns</b>. These can trigger seizures in people with photosensitive epilepsy, including people who have never had a seizure before.</p>
+      <p>If you or anyone watching has epilepsy or has had seizures, talk to a doctor before using this app.</p>
+      <p>Stop right away and look away from the screen if you feel dizzy, notice changes in your vision, eye or muscle twitching, or feel disoriented.</p>
+    </div>
+    <button type="button" id="ps-ok">I understand, continue</button>
+  </div>
+</div>
+<script>
+{
+  const w = document.getElementById("ps-warning");
+  document.documentElement.classList.add("ps-open");
+  const lock = () => { const m = document.querySelector("main"); if (m) m.inert = true; document.getElementById("ps-ok").focus(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", lock); else lock();
+  document.getElementById("ps-ok").addEventListener("click", () => {
+    const m = document.querySelector("main"); if (m) m.inert = false;
+    document.documentElement.classList.remove("ps-open"); w.remove();
+  });
+}
+</script>
