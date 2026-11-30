@@ -152,3 +152,15 @@ select { max-width: 100%; }
   .cr-name { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* ---------- photosensitivity warning, shown before the app ---------- */
+html.ps-open, html.ps-open body { overflow: hidden; }
+#ps-warning { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; padding: 20px; background: #07060b; overflow-y: auto; }
+#ps-warning .ps-card { max-width: 560px; display: grid; gap: 14px; background: var(--panel, #15111c); border: 1px solid var(--line, #2b2638); border-top: 3px solid var(--accent, #ffb347); border-radius: 10px; padding: 26px 26px 24px; color: var(--ink, #ece8f4); font: 16px/1.55 var(--body, system-ui, sans-serif); }
+#ps-warning .ps-icon { margin: 0; font-size: 34px; line-height: 1; color: var(--accent, #ffb347); }
+#ps-warning h1 { margin: 0; font: 700 26px/1.15 var(--display, inherit); }
+#ps-warning #ps-text p { margin: 0 0 10px; color: var(--muted, #b8b0cc); }
+#ps-warning #ps-text p:last-child { margin-bottom: 0; }
+#ps-warning b { color: var(--ink, #ece8f4); }
+#ps-warning #ps-ok { justify-self: start; min-height: 46px; padding: 0 20px; font: 700 16px/1 var(--body, inherit); color: #120e18; background: var(--accent, #ffb347); border: 0; border-radius: 8px; cursor: pointer; }
+#ps-warning #ps-ok:focus-visible { outline: 3px solid var(--ink, #fff); outline-offset: 3px; }

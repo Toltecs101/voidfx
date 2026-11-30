@@ -27,5 +27,7 @@ sub_once("    <div id=\"grid\"></div>\n  </section>\n</main>", "    <div id=\"gr
 sub_once('<span class="seed">seed <span id="seed-o">1</span></span>', '<span class="seed">seed <span id="seed-o">1</span></span><button type="button" id="to-crucible">Use in Crucible</button>')
 # 5. the Crucible script
 sub_once("</script>\n</body>", "</script>\n<script>\n{\n\"use strict\";\nif (window.__voidfx) {\n" + js + "\n}\n}\n</script>\n</body>")
+# 6. photosensitivity warning, shown over everything until the viewer continues
+sub_once("<body>\n<main>", "<body>\n" + (src / "warning.html").read_text() + "<main>")
 (root / "index.html").write_text(s)
 print("built", len(s), "bytes")

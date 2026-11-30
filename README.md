@@ -1,5 +1,8 @@
 # voidfx
 
+> [!WARNING]
+> **Photosensitivity warning.** voidfx and its trailer contain flashing lights, rapid colour changes and fast-moving patterns. These can trigger seizures in people with photosensitive epilepsy, including people who have never had a seizure before. If you or anyone watching has epilepsy or has had seizures, talk to a doctor before using the app or watching the trailer. Stop right away and look away from the screen if you feel dizzy, notice changes in your vision, eye or muscle twitching, or feel disoriented. The app shows this warning every time it opens.
+
 Original pixel-art visual effects, drawn live in code at 160 × 100 art pixels, plus **the Crucible**: a system for combining, building, evolving and discovering effects that don't exist yet.
 
 ![The Crucible in motion](docs/preview.gif)
